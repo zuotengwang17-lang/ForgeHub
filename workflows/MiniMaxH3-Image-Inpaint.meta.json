@@ -1,0 +1,96 @@
+{
+ "id": "mmh3-image-inpaint",
+ "name": "MiniMax H3 Image Inpaint",
+ "category": "MiniMax H3",
+ "description": "Masked inpainting (NovelAI-style): images[0]=original, images[1]=reference (duplicate of original if none), images[2]=mask (white = edit area). Based on Image Edit + VAEEncode/SetLatentNoiseMask; custom workflow, not in upstream ForgeHub",
+ "handler": "mmh3",
+ "remote_file": "MiniMaxH3-Image-Inpaint.json",
+ "endpoint_id": "",
+ "outputs": [
+  "image"
+ ],
+ "parameters": [
+  {
+   "key": "prompt",
+   "label": "Edit instruction + aspect ratio (es. 'change X, 16:9' o 'adaptive')",
+   "type": "text",
+   "target": "job",
+   "wildcard_prefix": "mmh3/image-edit/"
+  },
+  {
+   "key": "style",
+   "label": "Style",
+   "type": "select",
+   "target": "prompt",
+   "prepend": true,
+   "default": "None",
+   "options": [
+    "None",
+    "[CINEMATIC] - STYLE: __mmh3/style/cinematic__",
+    "[PHOTOREAL] - STYLE: __mmh3/style/photoreal__",
+    "[ANIME2D] - STYLE: __mmh3/style/anime2d__",
+    "[CG3D] - STYLE: __mmh3/style/cg3d__",
+    "[CLAYMATION] - STYLE: __mmh3/style/claymation__",
+    "[WATERCOLOR] - STYLE: __mmh3/style/watercolor__",
+    "[VINTAGE] - STYLE: __mmh3/style/vintage__",
+    "[PAPERCRAFT] - STYLE: __mmh3/style/papercraft__",
+    "[COLLAGE] - STYLE: __mmh3/style/collage__",
+    "[HANDDRAWN] - STYLE: __mmh3/style/handdrawn__"
+   ]
+  },
+  {
+   "key": "images",
+   "label": "Original + reference + mask (white = edit area)",
+   "type": "images",
+   "target": "job",
+   "max": 3
+  },
+  {
+   "key": "enhance",
+   "label": "Enhancer QwenVL",
+   "type": "bool",
+   "target": "job",
+   "default": true
+  },
+  {
+   "key": "vl_preset",
+   "label": "Enhancer preset",
+   "type": "select",
+   "target": "job",
+   "default": "MiniMax › H3-Image Edit",
+   "options": [
+    "MiniMax › H3-Image Edit"
+   ],
+   "parent": "enhance"
+  },
+  {
+   "key": "image_size",
+   "label": "Resolution",
+   "type": "select",
+   "target": "job",
+   "default": "2048x2048 (1:1)",
+   "options": [
+    "1024x1024 (1:1)",
+    "1344x768 (16:9)",
+    "768x1344 (9:16)",
+    "1536x864 (16:9)",
+    "864x1536 (9:16)",
+    "2048x2048 (1:1)",
+    "2304x1728 (4:3)",
+    "2720x1536 (16:9)",
+    "2912x2912 (1:1)",
+    "3360x2496 (4:3)",
+    "3840x2176 (16:9)",
+    "4096x4096 (1:1)",
+    "4736x3552 (4:3)",
+    "3552x4736 (3:4)",
+    "5024x3360 (3:2)",
+    "3360x5024 (2:3)",
+    "5472x3072 (16:9)",
+    "3072x5472 (9:16)",
+    "6272x2688 (21:9)"
+   ]
+  }
+ ],
+ "endpoint_name": "MiniMax H3"
+}
